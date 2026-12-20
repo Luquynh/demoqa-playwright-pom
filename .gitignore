@@ -6,6 +6,6 @@ playwright/.cache/
 .env
 .env.*
 .DS_Store
-.REVIEW-NOTES.md
-.questions.txt
+REVIEW-NOTES.md
+questions.txt
 
