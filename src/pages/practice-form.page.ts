@@ -54,6 +54,12 @@ export class PracticeFormPage {
 
   async goto(): Promise<void> {
     await this.page.goto('/automation-practice-form');
+    await this.waitForLogoToLoad();
+  }
+
+  /** The logo has no reserved size, so the form shifts down when it loads. */
+  async waitForLogoToLoad(): Promise<void> {
+    await this.page.locator('header img').waitFor({ state: 'visible' });
   }
 
   /** Fills every field the data defines; a field the data leaves out is not touched. */
@@ -123,8 +129,7 @@ export class PracticeFormPage {
     return this.page.locator('.subjects-auto-complete__option').getByText(subject, { exact: true });
   }
 
-  // Click the rendered option instead of pressing Enter: Enter sent before the
-  // menu re-renders is not caught by react-select and submits the form early.
+
   async addSubjects(subjects: readonly string[]): Promise<void> {
     for (const subject of subjects) {
       await this.subjectsInput.fill(subject);
